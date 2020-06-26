@@ -106,17 +106,17 @@ We found out about this one the hard way. When we acquired some knowledge about 
 
 So what happend was that every button you see on the screen, the little greenish dots with "minus" and "plus", were being read out to the user lik so: "Button, dash. Button, plus." On which our candidate replied: "What does that mean? I just made a selection on the amount of tickets and now i have this button says plus? I don't understand...". And that happend exactly 6 x 2 = 12 times. So we felt really stupid we made terrible UX for blind people. How can we fix this. we asked our user if he could easily work with the drop drown he said it was the best UX because it can handle different kind of inputs. You can enter digits letters or navigate with the arrows or other predefined keys made by the user.
 
-The problem we then faced was that it were buttons because: semantics if its a button use the button element because accessibility right. And aria-hidden has weird results cross-browser when used on target able elements like `<a>`, `<input>` and many more but also our cute little `<button>`. But we wanted to make this button inaccessible for our user. So we refactored it to the good old `<div>`. Now our user doesn't get annoyed with buttons he doesn't understand. And we left them in our design because other users might prefer the use of the buttons when quickly wanting to add one or two tickets. So now we made our product actually more accessible by making some elements inaccessible for specific users who rely on high accessibility standards.
+The problem we then faced was that it were buttons because: semantics if its a button use the button element because accessibility right. And aria-hidden has weird results cross-browser when used on target able elements like `<a>`, `<input>` and many more, but also our cute little `<button>`. But we wanted to make this button inaccessible for our user. So we refactored it to the good old `<div>`. Now our user doesn't get annoyed with buttons he doesn't understand. And we left them in our design because other users might prefer the use of the buttons when quickly wanting to add one or two tickets. So now we made our product actually more accessible by making some elements inaccessible for specific users who rely on high accessibility standards.
 
-After some more testing finally created an pleasant UX for visually impaired, motor impaired and users without disabilities.
+After some more we testing finally created an pleasant UX for visually impaired, motor impaired and users without disabilities.
 Our prototype is still live: [Link to live demo](https://rijks-ticket-flow.herokuapp.com/)
-Curious about this project? Its completly open source and can be found on [Github](https://github.com/Mokerstier/Rijksmuseum-Ticketflow).
+Curious about this project? Its completely open source and can be found on [Github](https://github.com/Mokerstier/Rijksmuseum-Ticketflow).
 side note: Repo is writen in Dutch.
 
 With this article I intend to make designers more aware of aria attributes and how to use them.
 
 I wanted to thank: 
-- My teamates: [Manouk Kappé](https://github.com/ManoukK) & [Mohamad Al Ghorani](https://github.com/MohamadAlGhorani) who worked with me on this project.
+- My teammates: [Manouk Kappé](https://github.com/ManoukK) & [Mohamad Al Ghorani](https://github.com/MohamadAlGhorani) who worked with me on this project.
 - Vasilis van Gemert, for inspiration on the topic.
 - My test candidates, for giving me the insights in this project and the matter of the importance of this article.
 - Q42 and the Rijksmuseum, for giving us the opportunity to re-design their ticket flow.
