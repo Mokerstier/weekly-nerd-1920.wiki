@@ -14,4 +14,15 @@ So the idea about this project was about helping children to find a book by topi
 ## Tech
 We discovered an opensource [face recognition package](https://github.com/justadudewhohacks/face-api.js/) that could be installed on a local server (no internet required).
 So we build ourselves a node.js server and set up the package to work with the our laptops camera.
-We aligned the Books-API from OBA(openbare bibliotheek van Amsterdam) and predefined a few topics in our prototype.
+We aligned the Books-API from OBA (openbare bibliotheek van Amsterdam) and predefined a few topics in our prototype.
+
+### Privacy
+Because the face recognition application runs completely local all the data is safe. There are no video's recorded and the only requests from our server are sent to the books-API from OBA which on their turn serve a list of relevant books.
+
+### Features
+- choosing topics with your smile
+- presenting a list of books based on your choice
+- showing results fitting to the users age (kids get kid books, adults get adult books)
+- showing result based on emotion (more a gimmick then a feature)
+- adjusting styling based on user age (children get a more playful design: different colors)
+
