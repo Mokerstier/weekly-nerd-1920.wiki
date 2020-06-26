@@ -39,3 +39,6 @@ Because the face recognition application runs completely local all the data is s
 ### Unintended benefits
 - people with motor impairments are also able to find books without using their hands.
 - COVID-19 restraints, force us to design hands-free ways of interactions
+
+## New way of interaction
+However we only build this project in one week, it was more an experimental project, it really opened our eyes about new
