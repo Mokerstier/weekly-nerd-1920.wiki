@@ -36,6 +36,7 @@ We started digging in ARIA and how to properly use it. We discovered the followi
 * `aria-controls`
 * `role`
 * `aria-live`
+* `aria-hidden` *_Hidden!? yes, hidden_
 
 ### Aria-describedby
 Like the attributes says you can use this attribute to give more information on for example an option in a form.
@@ -61,6 +62,8 @@ When compiling an order we have the content of our shopping cart continuously ch
 * its doesn't have full support among all browsers
 * shifts focus to a different HTML element skipping all content in between
 
+_(for more information on how to dynamically change contents of your element and using aria-controls check [MDN - ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions))._
+
 A very powerful tool that can improve the UX greatly for screenreaders and browsers that do support it.
 
 So how did we use this? We wanted to inform our user that when he made a selection on lets say a ticket choice. The page would them update our user with the state of the shopping container. So he'll be hearing whats inside his shopping container. The total amount of tickets and the total price, read out to him. The html element which contains this message (_you linked it with this id:_ `aria-controls="thisID"`) get sets a `role="status"` and `aria-live="polite"` more on that later.
@@ -84,5 +87,21 @@ This is a code example of how to set up this kind of relation:
          
 </section>
 ```
+When updates on a page happen continuously this can get very annoying. This is why you want to use Aria-live!
 
 ### Aria-live
+This attribute will tell the screen reader how important this change really is. 
+#### polite
+By giving it the `polite` value you tell the screen reader: This is important but you can inform the user while he is not busy navigating or consuming other information. So when the user is idle the change event will still trigger the update of the shopping list. Keep the user in control and do not overthrow them with information from continuously updates.
+#### off
+This is the default setting which is great because you don't have to worry everything starts screaming to the user.
+#### assertive
+You should never use this on a shopping cart especially when a user can select a number of items. The screen reader will then annoy the user with endless bloat on information changes. This is a real bad experience imagine someone speaking in your ear every time you add one item of the same product in your order.
+
+### Aria-hidden
+We found out about this one the hard way. When we acquired some knowledge about aria we started building it inside our flow and we were ready for our first user test! We had made a beautiful design with allot of fancy buttons where our user could click on it was really magnificent. (see the image below)
+![screenshot from our ticket choice selection](https://user-images.githubusercontent.com/45541885/84758010-2c027c80-afc5-11ea-818f-a93c0b5703f9.png)
+
+So what happend was that every button you see on the screen, the little greenish dots with "minus" and "plus", were being read out to the user lik so: "Button, dash. Button, plus." On which our candidate replied: "What does that mean? I just made a selection on the amount of tickets and now i have this button says plus? I don't understand...". And that happend exactly 6 x 2 = 12 times. So we felt really stupid we made terrible UX for blind people. How can we fix this. we asked our user if he could easily work with the drop drown he said it was the best UX because it can handle different kind of inputs. You can enter digits letters or navigate with the arrows or other predefined keys made by the user.
+
+The problem we then faced was that it were buttons because: semantics if its a button use the button element because accessibility right. And aria-hidden has weird results cross-browser when used on targetable elements like `<a>`, `<input>` and also our cute little `<button>` but we wanted to make this button inaccessible for our user. So we refactored it to good old `<div>`. Now our user doesn't get annoyed with buttons he don't understand. And we left them in our design because other users might prefer the use of the buttons when quickly wanting to add one or two tickets.
