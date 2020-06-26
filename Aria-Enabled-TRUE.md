@@ -1,4 +1,6 @@
-A short story about ARIA and how to design with visually impaired users.
+A short story about ARIA and how to design with visually impaired users. _(15 min read)_
+
+__Author:__ _Wouter van der Heijde_ - _June 2020_
 
 ## What is ARIA?
 ARIA is short for: Accessible Rich Internet Applications. This basically means that you can add several attributes to HTML elements giving them more context or add relations between elements. When properly used these can provide a more accessible web-page (for more thorough explanation on aria labels and examples check the documentation of Mozilla, [MDN - ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA)).
@@ -24,9 +26,6 @@ When a ticketflow is as complex as the one of the Rijksmuseum, the problem was t
 
 When we started to work on this project we roughly started by making the ticketflow as Q42 designed it (linking it to a dataset etc.) and decide to refactor along the way. When we had a rough basis of the entire flow (1 week of intense labor) we started to make sketches of alternative flows. Taking in account the most difficult parts of the flow: The step to pick a date and time slot, and the ticket selection step. In their current design they had combined the date picker with extra-options such as donation possibility and additional multimedia tour. We decided that these extra options would best be served on a different step to relieve the user with one primary action per screen.
 
-> “Make your product accessible 
->
-> by making some things inaccessible”
 ## How do I make my product accessible with aria?
 First of all you need to keep in mind that aria isn't going to make you solve your problem when you are not making use of proper HTML elements. But we found at least one exception in our design. I will tell you more about our inaccessible part in a bit. But first let me explain how we made our complicated ticketflow into a friendly conversational interface.
 
@@ -98,10 +97,26 @@ This is the default setting which is great because you don't have to worry every
 #### assertive
 You should never use this on a shopping cart especially when a user can select a number of items. The screen reader will then annoy the user with endless bloat on information changes. This is a real bad experience imagine someone speaking in your ear every time you add one item of the same product in your order.
 
+> “Make your product accessible 
+> by making some things inaccessible”
+
 ### Aria-hidden
 We found out about this one the hard way. When we acquired some knowledge about aria we started building it inside our flow and we were ready for our first user test! We had made a beautiful design with allot of fancy buttons where our user could click on it was really magnificent. (see the image below)
 ![screenshot from our ticket choice selection](https://user-images.githubusercontent.com/45541885/84758010-2c027c80-afc5-11ea-818f-a93c0b5703f9.png)
 
 So what happend was that every button you see on the screen, the little greenish dots with "minus" and "plus", were being read out to the user lik so: "Button, dash. Button, plus." On which our candidate replied: "What does that mean? I just made a selection on the amount of tickets and now i have this button says plus? I don't understand...". And that happend exactly 6 x 2 = 12 times. So we felt really stupid we made terrible UX for blind people. How can we fix this. we asked our user if he could easily work with the drop drown he said it was the best UX because it can handle different kind of inputs. You can enter digits letters or navigate with the arrows or other predefined keys made by the user.
 
-The problem we then faced was that it were buttons because: semantics if its a button use the button element because accessibility right. And aria-hidden has weird results cross-browser when used on targetable elements like `<a>`, `<input>` and also our cute little `<button>` but we wanted to make this button inaccessible for our user. So we refactored it to good old `<div>`. Now our user doesn't get annoyed with buttons he don't understand. And we left them in our design because other users might prefer the use of the buttons when quickly wanting to add one or two tickets.
+The problem we then faced was that it were buttons because: semantics if its a button use the button element because accessibility right. And aria-hidden has weird results cross-browser when used on target able elements like `<a>`, `<input>` and many more but also our cute little `<button>`. But we wanted to make this button inaccessible for our user. So we refactored it to the good old `<div>`. Now our user doesn't get annoyed with buttons he doesn't understand. And we left them in our design because other users might prefer the use of the buttons when quickly wanting to add one or two tickets. So now we made our product actually more accessible by making some elements inaccessible for specific users who rely on high accessibility standards.
+
+After some more testing finally created an pleasant UX for visually impaired, motor impaired and users without disabilities.
+Our prototype is still live: [Link to live demo](https://rijks-ticket-flow.herokuapp.com/)
+Curious about this project? Its completly open source and can be found on [Github](https://github.com/Mokerstier/Rijksmuseum-Ticketflow).
+side note: Repo is writen in Dutch.
+
+With this article I intend to make designers more aware of aria attributes and how to use them.
+
+I wanted to thank: 
+- My teamates: [Manouk Kappé](https://github.com/ManoukK) & [Mohamad Al Ghorani](https://github.com/MohamadAlGhorani) who worked with me on this project.
+- Vasilis van Gemert, for inspiration on the topic.
+- My test candidates, for giving me the insights in this project and the matter of the importance of this article.
+- Q42 and the Rijksmuseum, for giving us the opportunity to re-design their ticket flow.
