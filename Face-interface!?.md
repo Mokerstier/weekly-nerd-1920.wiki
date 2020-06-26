@@ -1,4 +1,4 @@
-A short story about a project I did a few weeks ago with my co-student: [Mohamad Al Ghorani](). (15 min read)
+A short story about a project I did a few weeks ago with my co-student: [Mohamad Al Ghorani](). (10 min read)
 
 Author: Wouter van der Heijde - June 2020
 
@@ -16,7 +16,17 @@ We discovered an opensource [face recognition package](https://github.com/justad
 So we build ourselves a node.js server and set up the package to work with the our laptops camera.
 We aligned the Books-API from OBA (openbare bibliotheek van Amsterdam) and predefined a few topics in our prototype.
 
+### Server
+- node.js
+- [face recognition package](https://github.com/justadudewhohacks/face-api.js/)
+- Book-API from OBA
+
+### Client
+- Modern browsers like: Google Chrome or Firefox
+- Java-script turned on
+
 ### Privacy
+We intended to design this application to be run on a module in the public space of the library so people could freely interact with it. Therefore privacy matters allot. The visitors of the library didn't choose to be continuously recorded while searching for books on the computer. But with this package no videos are stored at all or analyzed for other purposes then finding books. 
 Because the face recognition application runs completely local all the data is safe. There are no video's recorded and the only requests from our server are sent to the books-API from OBA which on their turn serve a list of relevant books.
 
 ### Features
@@ -26,3 +36,6 @@ Because the face recognition application runs completely local all the data is s
 - showing result based on emotion (more a gimmick then a feature)
 - adjusting styling based on user age (children get a more playful design: different colors)
 
+### Unintended benefits
+- people with motor impairments are also able to find books without using their hands.
+- COVID-19 restraints, force us to design hands-free ways of interactions
