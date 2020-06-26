@@ -33,8 +33,8 @@ First of all you need to keep in mind that aria isn't going to make you solve yo
 We started digging in ARIA and how to properly use it. We discovered the following useful ARIA labels:
 * `aria-describedby`
 * `aria-labelledby`
-* `role`
 * `aria-controls`
+* `role`
 * `aria-live`
 
 ### Aria-describedby
@@ -54,5 +54,9 @@ So in this example we use the id of the `<p>` and pass it to the aria-describedb
 ### Aria-labelledby
 This attribute works the same as the describedby but major difference between the two is that a label provides essential information about an object while a description provides extended information that the user might need. [MDN - labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute). At this point when working on forms its better to use a `<label>` + `<input>` with also an id and the `for` attribute example: `for="yourID"`.
 
+### Aria-controls
+When compiling an order we have the content of our shopping cart continuously changing. For people that can't rely on their sight its really hard to keep them informed about their order. This is where aria-controls come in place
+
 ### Role
-When completing an order we have the content
+
+### Aria-live
