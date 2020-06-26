@@ -52,7 +52,7 @@ Here you can put additional information about the option above.
 So in this example we use the id of the `<p>` and pass it to the aria-describedby we now know that if the user has focus on the input the screen reader will add more context to this radio button by reading the inner text of the `<p>` element.
 
 ### Aria-labelledby
-This attribute works the same as the describedby but major difference between the two is that a label provides essential information about an object while a description provides extended information that the user might need. [MDN - labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute). At this point when working on forms its better to use a `<label>` + `<input>` with also an id and the `for` attribute example: `for="yourID"`.
+This attribute works the same as the describedby but major difference between the two is that a label provides essential information about an object while a description provides extended information that the user might need. [MDN - labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute). At this point when working on forms its better to use a `<label>` + `<input>` with also an id and the `for` attribute example: `<label for="yourID">` & `<input id="yourID">`.
 
 ### Aria-controls + roles
 When compiling an order we have the content of our shopping cart continuously changing. For people that can't rely on their sight its really hard to keep them informed about their order. This is where aria-controls come in place. There are some things you need to know before you go wild with this.
@@ -65,7 +65,7 @@ _(for more information on how to dynamically change contents of your element and
 
 A very powerful tool that can improve the UX greatly for screenreaders and browsers that do support it.
 
-So how did we use this? We wanted to inform our user that when he made a selection on lets say a ticket choice. The page would them update our user with the state of the shopping container. So he'll be hearing whats inside his shopping container. The total amount of tickets and the total price, read out to him. The html element which contains this message (_you linked it with this id:_ `aria-controls="thisID"`) get sets a `role="status"` and `aria-live="polite"` more on that later.
+So how did we use this? We wanted to inform our user that when he made a selection on lets say a ticket choice. The page would then update our user with the state of the shopping container. So he'll be hearing whats inside his shopping container. The total amount of tickets and the total price, read out to him. The html element which contains this message (_you linked it with this id:_ `aria-controls="thisID"`) get sets a `role="status"` and `aria-live="polite"` more on that later.
 
 This is a code example of how to set up this kind of relation:
 ```
