@@ -74,9 +74,9 @@ This is a code example of how to set up this kind of relation:
 ```
 <section id="ticketInfo"> // container you link the input with
     <p> 
-            // everything inside this container is now important to the screenreader
+            // everything inside this container is now important to the screen reader
             <output id="aantal-first-step" class="block-right" role="status" aria-live="polite"> Totaal aantal tickets: 4</output>
-            // assigning `role="status"` to this element telling the screenreader to read whats inside
+            // assigning `role="status"` to this element telling the screen reader to read whats inside when a change occurs
         </p>  
         <p>
             // u can easily work with multiple elements to interact the same way!
