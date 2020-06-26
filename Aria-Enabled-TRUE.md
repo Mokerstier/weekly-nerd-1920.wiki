@@ -54,15 +54,35 @@ So in this example we use the id of the `<p>` and pass it to the aria-describedb
 ### Aria-labelledby
 This attribute works the same as the describedby but major difference between the two is that a label provides essential information about an object while a description provides extended information that the user might need. [MDN - labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute). At this point when working on forms its better to use a `<label>` + `<input>` with also an id and the `for` attribute example: `for="yourID"`.
 
-### Aria-controls
+### Aria-controls + roles
 When compiling an order we have the content of our shopping cart continuously changing. For people that can't rely on their sight its really hard to keep them informed about their order. This is where aria-controls come in place. There are some things you need to know before you go wild with this.
-* aria-controls can **only** be used on HTML elements that already exist in the DOM-tree and where can be navigated to.
+* aria-controls can **only** be used on HTML elements that already exist in the DOM-tree and which can be navigated to.
 * it create's a relationship with certain HTML elements based on id
 * its doesn't have full support among all browsers
+* shifts focus to a different HTML element skipping all content in between
 
+A very powerful tool that can improve the UX greatly for screenreaders and browsers that do support it.
 
+So how did we use this? We wanted to inform our user that when he made a selection on lets say a ticket choice. The page would them update our user with the state of the shopping container. So he'll be hearing whats inside his shopping container. The total amount of tickets and the total price, read out to him. The html element which contains this message (_you linked it with this id:_ `aria-controls="thisID"`) get sets a `role="status"` and `aria-live="polite"` more on that later.
 
-
-### Role
+This is a code example of how to set up this kind of relation:
+```
+<input aria-controls="ticketInfo" type="radio" name="ticketOption"> // Input you want to select
+```
+```
+<section id="ticketInfo"> // container you link the input with
+    <p> 
+            // everything inside this container is now important to the screenreader
+            <output id="aantal-first-step" class="block-right" role="status" aria-live="polite"> Totaal aantal tickets: 4</output>
+            // assigning `role="status"` to this element telling the screenreader to read whats inside
+        </p>  
+        <p>
+            // u can easily work with multiple elements to interact the same way!
+            <output id="total-first-step" role="status" aria-live="polite">Totale prijs: €58.00</output>
+            
+        </p>
+         
+</section>
+```
 
 ### Aria-live
