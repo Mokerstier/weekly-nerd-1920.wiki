@@ -1,7 +1,7 @@
 A short story about ARIA and how to design with visually impaired users.
 
 ## What is ARIA?
-ARIA is short for: Accessible Rich Internet Applications. This basically means that you can add several attributes to HTML elements giving them more context or add relations between elements. When properly used these can provide a more accessible web-page ([MDN - ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA)).
+ARIA is short for: Accessible Rich Internet Applications. This basically means that you can add several attributes to HTML elements giving them more context or add relations between elements. When properly used these can provide a more accessible web-page (for more thorough explanation on aria labels and examples check the documentation of Mozilla, [MDN - ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA)).
 
 ## Why use ARIA?
 At the final stage of the MINOR: Web-development CMD Hogeschool van Amsterdam, 
@@ -55,7 +55,13 @@ So in this example we use the id of the `<p>` and pass it to the aria-describedb
 This attribute works the same as the describedby but major difference between the two is that a label provides essential information about an object while a description provides extended information that the user might need. [MDN - labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute). At this point when working on forms its better to use a `<label>` + `<input>` with also an id and the `for` attribute example: `for="yourID"`.
 
 ### Aria-controls
-When compiling an order we have the content of our shopping cart continuously changing. For people that can't rely on their sight its really hard to keep them informed about their order. This is where aria-controls come in place
+When compiling an order we have the content of our shopping cart continuously changing. For people that can't rely on their sight its really hard to keep them informed about their order. This is where aria-controls come in place. There are some things you need to know before you go wild with this.
+* aria-controls can **only** be used on HTML elements that already exist in the DOM-tree and where can be navigated to.
+* it create's a relationship with certain HTML elements based on id
+* its doesn't have full support among all browsers
+
+
+
 
 ### Role
 
