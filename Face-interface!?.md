@@ -3,6 +3,7 @@ A short story about a project I did a few weeks ago with my co-student: [Mohamad
 Author: Wouter van der Heijde - June 2020
 
 _Dramatic music starts playing_
+
 I remember this week so well, it was the last week before COVID-19 shook down our existence and life as we known it. It was raining all week but it never stopped me from reaching the public library of Amsterdam. To work on an interactive project to search books in their data-set. Our prototype was designed to help children make a selection of topics based on their smile. While the week was really intense we really had so much fun working on this project.
 
 
@@ -41,4 +42,7 @@ Because the face recognition application runs completely local all the data is s
 - COVID-19 restraints, force us to design hands-free ways of interactions
 
 ## New way of interaction
-However we only build this project in one week, it was more an experimental project, it really opened our eyes about new
+However we only build this project in one week, it was more an experimental project, it really opened our eyes about new interaction methods. We both had never seen an application like this where a user was able to interact with a computer based on their face-expressions. We were both really curious what these technology's can bring us in te near future. Imagine interacting with your house, car or other devices with your face. This giving a whole new meaning to the definition inter-face :).
+
+Curious about the face recognition software we used?
+[Follow this link to their documentation](https://github.com/justadudewhohacks/face-api.js/)
