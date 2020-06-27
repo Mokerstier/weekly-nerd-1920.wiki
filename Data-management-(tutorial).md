@@ -1,0 +1,26 @@
+In this tutorial I will show 3 different ways of storing data. (15 min read)
+
+**Author:** Wouter van der Heijde - June 2020
+
+For this tutorial I'll be using a node.js server and expect the reader to have at least some basic understanding of Javascript.
+
+## Different types of data require different methods of storing
+Because not all the data is equally important to the owner of the webpage, you can choose the approach you find fitting to your needs. In this tutorial I tend to explain when it's best to use one of the three different approaches handled in this tutorial. Here is a heads up of the three different approaches i'll be explaining:
+
+1. Local storage (store data in the browser, personal data of the user)
+2. Server (store the data as a JSON file, usually done for small projects or prototypes)
+3. Database (best for large sets of data and multi user data-objects)
+
+## Local storage
+What is local storage? Local storage is built-in web storage API that can be used to securely store data as key/value pairs.
+### When should I use this approach?
+Lets say you have a form on your website but the form is rather long and your user doesn't feel like completing it in one turn. This is a perfect opportunity to use local storage. You can store the form data as key = form question and value = user's answer. Before you can store the data you need to parse the form data to a JSON format. This can be easily done using the javascript built-in `FormData`. Every time the user fills in an answer you can trigger the following function to parse the form into JSON-object.
+```
+const form = document.querySelector('form') // first get acces to the form
+
+form.addEventListener('change', function(){ // on every form change the user makes this function will be triggered
+  const formData = new FormData(form) // with form available we can parse the answers of the users into our formData object
+  console.log(formData) // output will be something like 
+}
+
+```
