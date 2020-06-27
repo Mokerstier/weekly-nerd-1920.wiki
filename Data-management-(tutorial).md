@@ -7,14 +7,30 @@ For this tutorial I'll be using a node.js server and expect the reader to have a
 ## Different types of data require different methods of storing
 Because not all the data is equally important to the owner of the webpage, you can choose the approach you find fitting to your needs. In this tutorial I tend to explain when it's best to use one of the three different approaches handled in this tutorial. Here is a heads up of the three different approaches i'll be explaining:
 
-1. Local storage (store data in the browser, personal data of the user)
-2. Server (store the data as a JSON file, usually done for small projects or prototypes)
-3. Database (best for large sets of data and multi user data-objects)
+1. [Local storage]() (store data in the browser, personal data of the user)
+2. [Server]() (store the data as a JSON file, usually done for small projects or prototypes)
+3. [Database]() (store large sets of data and multi user data-objects)
 
 ## Local storage
-What is local storage? Local storage is built-in web storage API that can be used to securely store data as key/value pairs.
+What is local storage? `localStorage` is a built-in web storage API that can be used to securely store data as key/value pairs.
+In chrome you can find it in the developer tools under "Application" see image below.
+
+Before you store the formData there are some things you need to know:
+* Local storage only allow strings to be stored
+* Data in local storage has no expiration time
+
+<img src="https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-location.gif" alt="local storage location" width="600"/>
+
+
+>#### Similar storage method: `sessionStorage`
+>Session storage works exactly the same as localStorage but with one major exception: all data in the session storage gets cleared when the page session ends.* 
+>
+>_*whenever the user closes the page_.
+
 ### When should I use this approach?
 Lets say you have a form on your website but the form is rather long and your user doesn't feel like completing it in one turn. This is a perfect opportunity to use local storage. You can store the form data as key = form question and value = user's answer. Before you can store the data you need to parse the form data to a JSON format. This can be easily done using the javascript built-in `FormData`. Every time the user fills in an answer you can trigger the following function to parse the form into JSON-object.
+
+>index.js
 ```
 const form = document.querySelector('#myForm') // first get acces to the form
 
@@ -35,7 +51,7 @@ form.addEventListener('change', function () {
     setLocalStorage("formData", formDataObject)
 })
 ```
-Before you store the formData there are some things you need to know:
-* 
-![](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
-If you want to play around with these examples simply, clone this repo and you'll find a working example => example.1
+
+
+![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
+
