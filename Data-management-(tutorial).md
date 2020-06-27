@@ -16,11 +16,22 @@ What is local storage? Local storage is built-in web storage API that can be use
 ### When should I use this approach?
 Lets say you have a form on your website but the form is rather long and your user doesn't feel like completing it in one turn. This is a perfect opportunity to use local storage. You can store the form data as key = form question and value = user's answer. Before you can store the data you need to parse the form data to a JSON format. This can be easily done using the javascript built-in `FormData`. Every time the user fills in an answer you can trigger the following function to parse the form into JSON-object.
 ```
-const form = document.querySelector('form') // first get acces to the form
+const form = document.querySelector('#myForm') // first get acces to the form
 
-form.addEventListener('change', function(){ // on every form change the user makes this function will be triggered
-  const formData = new FormData(form) // with form available we can parse the answers of the users into our formData object
-  console.log(formData) // output will be something like 
-}
+form.addEventListener('change', function () {
 
+    const formData = new FormData(form) // with form available we can parse the answers of the users into our formData object
+    // the FormData object itself cannot be read or parsed so we'll have to take it apart
+
+    let formDataObject = {} // define a Object you want the formData to be parsed to
+
+    formData.forEach((value, key) => { // here we take all the values and keys in our formdata and assign it to the formDataObject
+        formDataObject[key] = value
+    })
+    console.log(formDataObject) // now if we change something to the form we the output will be {firstName: "Wouter", lastName: ""}
+    // this is perfect because we have a JSON-object containing all our form data
+
+    // Now we can call the function to store our formDataObject
+    setLocalStorage(formDataObject)
+})
 ```
