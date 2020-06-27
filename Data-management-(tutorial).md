@@ -16,7 +16,7 @@ What is local storage? `localStorage` is a built-in web storage API that can be 
 In chrome you can find it in the developer tools under "Application" see image below.
 
 Before you store the formData there are some things you need to know:
-* Local storage only allow strings to be stored
+* Local storage only allow `"strings"` to be stored
 * Data in local storage has no expiration time
 
 <img src="https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-location.gif" alt="local storage location" width="600"/>
@@ -30,7 +30,8 @@ Before you store the formData there are some things you need to know:
 ### When should I use this approach?
 Lets say you have a form on your website but the form is rather long and your user doesn't feel like completing it in one turn. This is a perfect opportunity to use local storage. You can store the form data as key = form question and value = user's answer. Before you can store the data you need to parse the form data to a JSON format. This can be easily done using the javascript built-in `FormData`. Every time the user fills in an answer you can trigger the following function to parse the form into JSON-object.
 
->index.js
+> index.js 
+
 ```
 const form = document.querySelector('#myForm') // first get acces to the form
 
@@ -51,7 +52,28 @@ form.addEventListener('change', function () {
     setLocalStorage("formData", formDataObject)
 })
 ```
+Now we have our formData available as an javascript-object, but before we can store this to the local storage we'll have to parse it to a string.
+We can simply use the javascript built-in 'JSON.stringyfy(formDataObject)' to get the result we want.
+In the next function i'll show you how to save data to the local storage.
+```
+function setLocalStorage(localName, dataToStore) {
+    // before we store the data check if there already is data in the localstorage
+    let existing = localStorage.getItem(localName)
 
+    // If no existing data, create an object
+    // Otherwise, convert the localStorage string to an object
+    existing = existing ? JSON.parse(existing) : {}
 
+    // Add new data to localStorage Object
+    existing = dataToStore
+
+    // Save back to localStorage
+    localStorage.setItem(localName, JSON.stringify(existing))
+    // remember to parse your object to a string because localstorage can only store `"strings"`
+
+}
+```
+And here we have our result we stored data to the local storage!
+The data is now accessible by calling `localStorage.getItem('formData')`, remember before you can use this as an javascript-object `{}`, you'll have to parse it to JSON again. Because the local storage only stores `"strings"` remember ;). 
 ![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
 
