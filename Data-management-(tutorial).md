@@ -31,7 +31,11 @@ form.addEventListener('change', function () {
     console.log(formDataObject) // now if we change something to the form we the output will be {firstName: "Wouter", lastName: ""}
     // this is perfect because we have a JSON-object containing all our form data
 
-    // Now we can call the function to store our formDataObject
-    setLocalStorage(formDataObject)
+    // Now we can call the function to store our formDataObject with a matching local storage name
+    setLocalStorage("formData", formDataObject)
 })
 ```
+Before you store the formData there are some things you need to know:
+* 
+![](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
+If you want to play around with these examples simply, clone this repo and you'll find a working example => example.1
