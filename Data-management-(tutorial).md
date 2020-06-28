@@ -5,7 +5,7 @@ In this tutorial I will show 3 different ways of storing data. (15 min read)
 For this tutorial I'll be using a node.js server and expect the reader to have at least some basic understanding of Javascript.
 
 ## Different types of data require different methods of storing
-Because not all the data is equally important to the owner of the webpage, you can choose the approach you find fitting to your needs. In this tutorial I tend to explain when it's best to use one of the three different approaches handled in this tutorial. Here is a heads up of the three different approaches i'll be explaining:
+Because not all the data is equally important to the owner of the web page, you can choose the approach you find fitting to your needs. In this tutorial I tend to explain when it's best to use one of the three different approaches handled in this tutorial. Here is a heads up of the three different approaches I'll be explaining:
 
 1. [Local storage](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#local-storage) (store data in the browser, personal data of the user)
 2. [Server](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#server) (store the data as a JSON file, usually done for small projects or prototypes)
@@ -85,7 +85,8 @@ For our server side data management we'll be using the following setup:
 #### NPM - packages
 - Express
 - Body-parser
-- fs-extra (used for reading and writing files)
+- fs-extra (used for reading and **writing** files)
 #### File structure
 ![screenshot of file structure]()
+
 ## Database
