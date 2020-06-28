@@ -109,6 +109,25 @@ fs.readFile(jsonFile, (err, content) => {
     console.log(contentJSON); // output: { users: [] }
 }
 ```
-We have now acces to our `users` = (`contentJSON.users`) which is at this point an empty array: `[ ]`.
-
+We have now acces to our `users` = (`contentJSON.users`) which is at this point an empty array: `[ ]`. Because it's an `Array` we can add one object to it using `contentJSON.users.push(newUser)`. Now `contentJSON` looks like this:
+```
+{
+  "users": [
+    { 
+      "firstName": "Wouter",
+      "lastName": "Heijde" 
+    }
+  ]
+}
+```
+Nice we stored a user in our `contentJSON` vaiable next up rewrite the jsonFile with the new content:
+```
+fs.writeFile(jsonFile, JSON.stringify(contentJSON, null, 2),(err) => { 
+      // I stringyfy the contentJSON before its write-able to the data.json
+      // these fancy parameters I put in the stringyfy
+      // makes sure the data.json gets nicely formatted
+      if (err) console.log(err);
+    })
+```
+![Post form and save user](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/server-write-user.gif)
 ## Database
