@@ -7,9 +7,9 @@ For this tutorial I'll be using a node.js server and expect the reader to have a
 ## Different types of data require different methods of storing
 Because not all the data is equally important to the owner of the webpage, you can choose the approach you find fitting to your needs. In this tutorial I tend to explain when it's best to use one of the three different approaches handled in this tutorial. Here is a heads up of the three different approaches i'll be explaining:
 
-1. [Local storage](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)) (store data in the browser, personal data of the user)
-2. [Server](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)) (store the data as a JSON file, usually done for small projects or prototypes)
-3. [Database](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)) (store large sets of data and multi user data-objects)
+1. [Local storage](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#local-storage) (store data in the browser, personal data of the user)
+2. [Server](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#server) (store the data as a JSON file, usually done for small projects or prototypes)
+3. [Database](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#database) (store large sets of data and multi user data-objects)
 
 ## Local storage
 What is local storage? `localStorage` is a built-in web storage API that can be used to securely store data as key/value pairs.
