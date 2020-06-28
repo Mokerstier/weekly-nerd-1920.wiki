@@ -53,8 +53,8 @@ form.addEventListener('change', function () {
 })
 ```
 Now we have our formData available as an javascript-object, but before we can store this to the local storage we'll have to parse it to a string.
-We can simply use the javascript built-in 'JSON.stringyfy(formDataObject)' to get the result we want.
-In the next function i'll show you how to save data to the local storage.
+We can simply use the javascript built-in `JSON.stringyfy(formDataObject)` to get the result we want.
+In the next function I'll show you how to save data to the local storage.
 ```
 function setLocalStorage(localName, dataToStore) {
     // before we store the data check if there already is data in the localstorage
@@ -69,11 +69,12 @@ function setLocalStorage(localName, dataToStore) {
 
     // Save back to localStorage
     localStorage.setItem(localName, JSON.stringify(existing))
-    // remember to parse your object to a string because localstorage can only store `"strings"`
+    // remember to parse your object to a string because localstorage can only store "strings"
 
 }
 ```
 And here we have our result we stored data to the local storage!
 The data is now accessible by calling `localStorage.getItem('formData')`, remember before you can use this as an javascript-object `{}`, you'll have to parse it to JSON again. Because the local storage only stores `"strings"` remember ;). 
+For a working demo check the image below or clone this repo and try it yourself!
 ![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
 
