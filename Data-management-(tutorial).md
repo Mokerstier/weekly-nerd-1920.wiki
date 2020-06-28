@@ -87,6 +87,9 @@ For our server side data management we'll be using the following setup:
 |- EJS<br> - template language<br> - Express<br> - Body-parser (used to get acces to the form post)<br> - fs-extra (used for reading and **writing** files)<br>  | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)  	|
 
 For our basic setup I created a simple form which takes a first- and a last name. And our server set up like this:
+<details><summary>app.js</summary>
+<p>
+
 ```
 const express = require('express')
 const routes = express.Router()
@@ -132,7 +135,14 @@ routes
 app.listen(config.PORT, () => console.log(`Server running on: http://localhost:${config.PORT}`))
 ```
 
+</p>
+</details>
+
 For this approach you need to create a `data.json` file in the root of your app. We are gonna create the file with the following contents:
+
+<details><summary>data.json</summary>
+<p>
+
 ```
 {
   "users": [
@@ -140,6 +150,10 @@ For this approach you need to create a `data.json` file in the root of your app.
   ]
 }
 ``` 
+
+</p>
+</details>
+
 This way when we open the file on our server we can use it like an javascript-object `{}`. First we make sure our file is available in our setJSON.js with the following statement at the top of our file: `const jsonFile = "./data.json";`. We can target the file and parse its contents.
 > `fs.readFile` example
 ```
@@ -173,5 +187,7 @@ fs.writeFile(jsonFile, JSON.stringify(contentJSON, null, 2),(err) => {
     })
 ```
 ![Post form and save user](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/server-write-user.gif)
+Great we have our own little database on the server. But when you'll have to handle more complex and bigger datasets, this might not be an ideal approach.
+Next step create your own database!
 
 ## Database
