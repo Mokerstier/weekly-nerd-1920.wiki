@@ -85,5 +85,5 @@ For our server side data management we'll be using the following setup:
 #### NPM - packages
 - Express
 - Body-parser
-- fs
+- fs (built-in node feature used for reading and writing files)
 ## Database
