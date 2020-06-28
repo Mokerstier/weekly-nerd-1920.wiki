@@ -79,14 +79,36 @@ For a working demo check the image below or clone this repo and try it yourself!
 ![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
 
 ## Server
+In this tutorial w're gonna create our own user list and store the list in a file on our server.
 For our server side data management we'll be using the following setup:
 #### Server
 - Node.js server
 #### NPM - packages
+- EJS - template language
 - Express
 - Body-parser
 - fs-extra (used for reading and **writing** files)
 #### File structure
 ![screenshot of file structure]()
+For this approach you need to create a `data.json` file in the root of your app. We are gonna create the file with the following contents:
+```
+{
+  "users": [
+    
+  ]
+}
+``` 
+This way when we open the file on our server we can use it like an javascript-object `{}`. First we make sure our file is available in our setJSON.js with the following statement at the top of our file: `const jsonFile = "./data.json";`. We can target the file and parse its contents.
+```
+fs.readFile(jsonFile, (err, content) => {
+    // First we read the jsonFile and see whats inside
+    if (err) return console.log(err); // catch errors as they occur
+
+    const contentJSON = JSON.parse(content); // parse the json file to workable javascript-object
+
+    console.log(contentJSON); // output: { users: [] }
+}
+```
+We have now acces to our `users` = (`contentJSON.users`) which is at this point an empty array: `[ ]`.
 
 ## Database
