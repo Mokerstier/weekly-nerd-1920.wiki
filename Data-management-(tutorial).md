@@ -79,18 +79,60 @@ For a working demo check the image below or clone this repo and try it yourself!
 ![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
 
 ## Server
+
 In this tutorial w're gonna create our own user list and store the list in a file on our server.
 For our server side data management we'll be using the following setup:
-#### Server
-- Node.js server
-#### NPM - packages
-- EJS - template language
-- Express
-- Body-parser
-- fs-extra (used for reading and **writing** files)
 
-#### File structure
-![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)
+|Node.js server |	|
+|---	|---	|
+|NPM - packages  	|File structure   	|
+|- EJS<br> - template language<br> - Express<br> - Body-parser (used to get acces to the form post)<br> - fs-extra (used for reading and **writing** files)<br>  | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)  	|
+
+For our basic setup I created a simple form which takes a first- and a last name. And our server set up like this:
+```
+const express = require('express')
+const routes = express.Router()
+const bodyParser = require("body-parser")
+const urlencodedParser = bodyParser.urlencoded({ extended: true })
+const setJSON = require('./controllers/setJSON')
+
+const config = {
+    PORT: 3000
+}
+
+const app = express()
+
+app
+    .use(express.static('static'))
+    .use(bodyParser.json())
+    .use(urlencodedParser)
+    .use('/', routes)
+
+    .set('view engine', 'ejs')
+;
+
+routes 
+    // the route required for the POST request this is the route you post to with your form
+    .post('/form', setJSON.writeData, (req, res) =>{ // we call the middleware function, writeData, where we extract our form post
+        let data = res.locals.users 
+        // This is the unsaved data made available from the writeData function that lives in: 'controllers/setJSON.js'
+        // we will serve the user a list of all users in the data.json
+        res.render('pages/userlist.ejs', {
+            users: data.users, // The data is now available on the userlist.ejs
+            title: "A list of users"
+        })
+    })
+
+    // the route to homepage
+    .get('/', (req, res) =>{ 
+        res.render("pages/form.ejs", {
+            title: "Store data to server",
+        })
+    })      
+;
+
+app.listen(config.PORT, () => console.log(`Server running on: http://localhost:${config.PORT}`))
+```
 
 For this approach you need to create a `data.json` file in the root of your app. We are gonna create the file with the following contents:
 ```
@@ -101,6 +143,7 @@ For this approach you need to create a `data.json` file in the root of your app.
 }
 ``` 
 This way when we open the file on our server we can use it like an javascript-object `{}`. First we make sure our file is available in our setJSON.js with the following statement at the top of our file: `const jsonFile = "./data.json";`. We can target the file and parse its contents.
+> `fs.readFile` example
 ```
 fs.readFile(jsonFile, (err, content) => {
     // First we read the jsonFile and see whats inside
@@ -122,7 +165,7 @@ We have now acces to our `users` = (`contentJSON.users`) which is at this point 
   ]
 }
 ```
-Nice we stored a user in our `contentJSON` vaiable next up rewrite the jsonFile with the new content:
+Nice we stored a user in our `contentJSON` variable next up rewrite the jsonFile with the new content:
 ```
 fs.writeFile(jsonFile, JSON.stringify(contentJSON, null, 2),(err) => { 
       // I stringyfy the contentJSON before its write-able to the data.json
@@ -132,4 +175,5 @@ fs.writeFile(jsonFile, JSON.stringify(contentJSON, null, 2),(err) => {
     })
 ```
 ![Post form and save user](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/server-write-user.gif)
+
 ## Database
