@@ -78,3 +78,12 @@ The data is now accessible by calling `localStorage.getItem('formData')`, rememb
 For a working demo check the image below or clone this repo and try it yourself!
 ![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
 
+## Server
+For our server side data management we'll be using the following setup:
+#### Server
+- Node.js server
+#### NPM - packages
+- Express
+- Body-parser
+- fs
+## Database
