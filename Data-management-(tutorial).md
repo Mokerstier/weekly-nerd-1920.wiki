@@ -19,13 +19,11 @@ Before you store the formData there are some things you need to know:
 * Local storage only allow `"strings"` to be stored
 * Data in local storage has no expiration time
 
-<img src="https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-location.gif" alt="local storage location" width="600"/>
+|Local storage (chrome)  	|Similar storage method: `sessionStorage`   	| 
+|---	|---	|    
+|<img src="https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-location.gif" alt="local storage location" width="600"/> |Session storage works exactly the same as localStorage but with one major exception:<br> all data in the session storage gets cleared when the page session ends.* <br> _*whenever the user closes the page_.	|
 
 
->#### Similar storage method: `sessionStorage`
->Session storage works exactly the same as localStorage but with one major exception: all data in the session storage gets cleared when the page session ends.* 
->
->_*whenever the user closes the page_.
 
 ### When should I use this approach?
 Lets say you have a form on your website but the form is rather long and your user doesn't feel like completing it in one turn. This is a perfect opportunity to use local storage. You can store the form data as key = form question and value = user's answer. Before you can store the data you need to parse the form data to a JSON format. This can be easily done using the javascript built-in `FormData`. Every time the user fills in an answer you can trigger the following function to parse the form into JSON-object.
