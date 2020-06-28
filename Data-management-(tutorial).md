@@ -88,8 +88,10 @@ For our server side data management we'll be using the following setup:
 - Express
 - Body-parser
 - fs-extra (used for reading and **writing** files)
+
 #### File structure
-![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/98ee3bd095bc8e20d011108f5ae4679a916e706f/assets/file-structure#2.png)
+![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)
+
 For this approach you need to create a `data.json` file in the root of your app. We are gonna create the file with the following contents:
 ```
 {
