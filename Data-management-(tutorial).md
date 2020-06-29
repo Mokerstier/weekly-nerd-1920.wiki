@@ -7,12 +7,13 @@ For this tutorial I'll be using a node.js server and expect the reader to have a
 ## Different types of data require different methods of storing
 Because not all the data is equally important to the owner of the web page, you can choose the approach you find fitting to your needs. In this tutorial I tend to explain when it's best to use one of the three different approaches handled in this tutorial. Here is a heads up of the three different approaches I'll be explaining:
 
-1. [Local storage](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#local-storage) (store data in the browser, personal data of the user)
-2. [Server](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#server) (store the data as a JSON file, usually done for small projects or prototypes)
-3. [Database](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#database) (store large sets of data and multi user data-objects)
+1. [Local storage](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#local-storage) ★✩✩ (store data in the browser, personal data of the user)
+2. [Server](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#server) ★★✩ (store the data as a JSON file, usually done for small projects or prototypes)
+3. [Database](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#database) ★★★ (store large sets of data and multi user data-objects)
 
 ## Local storage 
-Difficulty level - ★✩✩ (beginner)
+>Difficulty level - ★✩✩ (beginner)
+
 What is local storage? `localStorage` is a built-in web storage API that can be used to securely store data as key/value pairs.
 In chrome you can find it in the developer tools under "Application" see image below.
 
@@ -78,7 +79,8 @@ For a working demo check the image below or clone this repo and try it yourself!
 ![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
 
 ## Server
-Difficulty level - ★★✩ (intermediate)
+>Difficulty level - ★★✩ (intermediate)
+
 In this tutorial w're gonna create our own user list and store the list in a file on our server.
 For our server side data management we'll be using the following setup:
 
@@ -193,13 +195,50 @@ Great we have our own little database on the server. But when you'll have to han
 Next step create your own database!
 
 ## Database
-Difficulty level - ★★★ (advanced)
+>Difficulty level - ★★★ (advanced)
+We are going to create a register page and store a user to our database.
+
 |Node.js server |	|
 |---	|---	|
 |NPM - packages  	|File structure   	|
 |- EJS<br> - template language<br> - Express<br> - express-session<br> - Body-parser (used to get acces to the form post)<br> - mongoose<br> - mongoose-unique-validator<br> - bcrypt<br> - passport<br> - cookie-parser<br> | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)  	|
 
+We are using `mongoose` which is an extension build for mongodb with allot of built-in functions that helps us with making `models` and finding objects in our database.
+
 For our database we are going to use [Mongodb](https://www.mongodb.com/). Before you can start this tutorial have the following things ready:
 
 - Register an account on [Mongodb](https://www.mongodb.com/cloud/atlas/signup)
-- Clone this repository: Example.3
+- Clone this repository: example.3
+- open your terminal and navigate to example.3
+- run `npm i`
+- `.env` - file to safely store our local variables
+
+>Dotenv is a zero-dependency module that loads environment variables from a .env file into process.env. For more information about dotenv and how to use it check their documentation on: [dotenv - npm](https://www.npmjs.com/package/dotenv)
+
+
+
+After registering an account on mongoDB log in on mongodb-Atlas with your credentials, you can get the URI to connect with your database really easy. Check the example below!
+![example of mongodb-Atlas](https://github.com/Mokerstier/weekly-nerd-1920/blob/ed825a09d7f3a410f14297303284cb04ffeea7c2/assets/mongo-uri.gif)
+
+For convenience matters I paste the complete URI to our `.env` file like this:
+
+``
+
+In our `.env` we declare the following: 
+```
+MONGODB_URI = mongodb+srv://<username>:<password>@<clustername>-dklfs.azure.mongodb.net/<dbname>?retryWrites=true&w=majority
+DB_NAME = YOUR_DATABASE_NAME
+```
+
+First step is creating a connection with our database. Since we have mongoose installed we can call the `mongoose.connect()` and pass it our mongodb variables, take a look at the next code example how to do this.
+
+```
+const uri = process.env.MONGODB_URI // Get acces to our mongoDB variables
+
+mongoose.connect(uri, options)
+mongoose.connection.on("open", function (err, doc) {
+  console.log(`connection established with ${process.env.DB_NAME}`)
+  if (err) throw err
+})
+```
+
