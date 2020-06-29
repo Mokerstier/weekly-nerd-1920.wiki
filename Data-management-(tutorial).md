@@ -330,4 +330,4 @@ router.post("/", urlencodedParser, async (req, res) => {
 	}
 });
 ```
-To check if the user was saved successful, navigate to your mongoDB-atlas cluster and see if the user is in the collection. Well done you create a database connection and stored a user with a `userSchema`.
+To check if the user was saved successful, navigate to your mongoDB-atlas cluster and see if the user is in the collection. Well done you've created a database connection and stored an user with the `userSchema`(user-model).
