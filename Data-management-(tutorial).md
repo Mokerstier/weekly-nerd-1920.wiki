@@ -215,16 +215,12 @@ For our database we are going to use [Mongodb](https://www.mongodb.com/). Before
 
 >Dotenv is a zero-dependency module that loads environment variables from a .env file into process.env. For more information about dotenv and how to use it check their documentation on: [dotenv - npm](https://www.npmjs.com/package/dotenv)
 
+After registering an account on mongoDB log in on mongodb-Atlas with your credentials. Go to the cluster tab and create a database. Fill in a name for your database (name of your app) and a name for your collection (in this case 'users' would make a lot of sense).
 
-
-After registering an account on mongoDB log in on mongodb-Atlas with your credentials, you can get the URI to connect with your database really easy. Check the example below!
+You can get the URI to connect with your database really easy. Check the example below!
 ![example of mongodb-Atlas](https://github.com/Mokerstier/weekly-nerd-1920/blob/ed825a09d7f3a410f14297303284cb04ffeea7c2/assets/mongo-uri.gif)
 
-For convenience matters I paste the complete URI to our `.env` file like this:
-
-``
-
-In our `.env` we declare the following: 
+For convenience matters I paste the complete URI to our `.env`-file.
 ```
 MONGODB_URI = mongodb+srv://<username>:<password>@<clustername>-dklfs.azure.mongodb.net/<dbname>?retryWrites=true&w=majority
 DB_NAME = YOUR_DATABASE_NAME
@@ -242,4 +238,95 @@ mongoose.connection.on("open", function (err, doc) {
   if (err) throw err
 })
 ```
+In your terminal the following message will appear:
 
+`Server running on: http://localhost:3000`
+`connection established with test-Database`
+
+Great we established a connection with our database now lets setup the user-model.
+> user models are used as a blueprint to store your user objects.
+> more on user models and how to use them check [mongoose - schemas](https://mongoosejs.com/docs/guide.html)
+
+In our `models/user.js` we start with defining our packages required for this schema.
+```
+const mongoose = require("mongoose");
+const uniqueValidator = require("mongoose-unique-validator"); // we use this package to validate the user is unique 
+const bcrypt = require("bcrypt"); // We use this to create a hash on the password so that the users password remains protected.
+```
+
+Since mongoose has allot of built-in functionalities we can set a list of options with each property we want to store.
+```
+const userSchema = new mongoose.Schema({
+	email: {
+		type: String,
+		lowercase: true,
+		required: [true, "can't be blank"],
+		match: [/\S+@\S+\.\S+/, "is invalid"],
+		index: true,
+		unique: true,  // Since we have unique-validator installed we can use this option
+		required: true
+	},
+	password: {
+		type: String,
+		required: true
+	},
+	nickName: {
+		type: String,
+		lowercase: true,
+		required: [true, "can't be blank"],
+		index: true,
+		required: true
+	}
+});
+```
+Perfect a model for our user, as you can see we are storing a `nickName`, a `password` and an `email` which has to be unique.
+Before we can save a user with this model, we will tell the model to hash the password so it doesn't get vulnerable:
+```
+userSchema.pre("save", function(next) {
+	var user = this;
+	if (!user.isModified("password")) return next(); // check if the password is already hashed before otherwise return
+	bcrypt.hash(user.password, 10, function(err, hash) { // if not hashed, hash it now and save it to the database
+		if (err) {
+			return next(err);
+		}
+		user.password = hash; // tell the model the password is now the hashed-password
+		next();
+	});
+});
+```
+> The check to see if the user pass is already hashed is really useful when you allow your users to modify their profile or personal data. If you don't do this the password might get hashed a second time and therefore the user isn't able to log in anymore.
+
+With our user model all set up lets create the route we use to register our user.
+in our app.js we define the register route: `.use("/register", user)`, we'll pass the `user` as an argument (which refers to our user register function `const user = require("./controllers/user")`).  
+
+First up: in our controllers/user.js we define the packages required for this function to work.
+```
+const { userSchema } = require("../models/user"); // get acces to our user-model
+const express = require("express"); 
+const router = express.Router();
+const bodyParser = require("body-parser"); // used for extracting our form-post
+const urlencodedParser = bodyParser.urlencoded({ extended: true });
+```
+Now lets create the actual route:
+```
+router.post("/", urlencodedParser, async (req, res) => {
+	// Check if this user already exisits
+	let user = await userSchema.findOne({ email: req.body.email }); // mongoose allows us to use .findOne() on the userShema
+	if (user) {
+		return res.status(400).send("That user already exisits!");
+	} else {
+		// Insert the new user if they do not exist yet
+		user = new userSchema({
+			nickName: req.body.nickName,
+			email: req.body.email,
+			password: req.body.password,
+			
+		});
+
+		await user.save(); // we save our user to the database
+
+		res.redirect("/succes"); // and redirect to a succes page
+	}
+});
+```
+To check if the user was saved successful, navigate to your mongoDB-atlas cluster and see if the user is in the collection. Well done you create a database connection and stored a user with a `userSchema`.
