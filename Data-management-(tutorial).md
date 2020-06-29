@@ -201,7 +201,7 @@ We are going to create a register page and store a user to our database.
 |Node.js server |	|
 |---	|---	|
 |NPM - packages  	|File structure   	|
-|- EJS<br> - template language<br> - Express<br> - express-session<br> - Body-parser (used to get acces to the form post)<br> - mongoose<br> - mongoose-unique-validator<br> - bcrypt<br> - passport<br> - cookie-parser<br> | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)  	|
+|- EJS<br> - template language<br> - Express<br> - express-session<br> - Body-parser (used to get acces to the form post)<br> - mongoose<br> - mongoose-unique-validator<br> - bcrypt<br> - passport<br> - cookie-parser<br> | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure#3.png)  	|
 
 We are using `mongoose` which is an extension build for mongodb with allot of built-in functions that helps us with making `models` and finding objects in our database.
 
