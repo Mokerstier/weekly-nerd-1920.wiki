@@ -187,7 +187,12 @@ fs.writeFile(jsonFile, JSON.stringify(contentJSON, null, 2),(err) => {
     })
 ```
 ![Post form and save user](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/server-write-user.gif)
+
 Great we have our own little database on the server. But when you'll have to handle more complex and bigger datasets, this might not be an ideal approach.
 Next step create your own database!
 
 ## Database
+|Node.js server |	|
+|---	|---	|
+|NPM - packages  	|File structure   	|
+|- EJS<br> - template language<br> - Express<br> - express-session<br> - Body-parser (used to get acces to the form post)<br> - mongoose<br> - passport<br> - cookie-parser | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)  	|
