@@ -241,6 +241,7 @@ mongoose.connection.on("open", function (err, doc) {
 In your terminal the following message will appear:
 
 `Server running on: http://localhost:3000`
+
 `connection established with test-Database`
 
 Great we established a connection with our database now lets setup the user-model.
