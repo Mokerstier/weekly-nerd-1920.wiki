@@ -11,7 +11,8 @@ Because not all the data is equally important to the owner of the web page, you 
 2. [Server](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#server) (store the data as a JSON file, usually done for small projects or prototypes)
 3. [Database](https://github.com/Mokerstier/weekly-nerd-1920/wiki/Data-management-(tutorial)#database) (store large sets of data and multi user data-objects)
 
-## Local storage
+## Local storage 
+Difficulty level - ★✩✩ (beginner)
 What is local storage? `localStorage` is a built-in web storage API that can be used to securely store data as key/value pairs.
 In chrome you can find it in the developer tools under "Application" see image below.
 
@@ -77,7 +78,7 @@ For a working demo check the image below or clone this repo and try it yourself!
 ![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
 
 ## Server
-
+Difficulty level - ★★✩ (intermediate)
 In this tutorial w're gonna create our own user list and store the list in a file on our server.
 For our server side data management we'll be using the following setup:
 
@@ -192,7 +193,13 @@ Great we have our own little database on the server. But when you'll have to han
 Next step create your own database!
 
 ## Database
+Difficulty level - ★★★ (advanced)
 |Node.js server |	|
 |---	|---	|
 |NPM - packages  	|File structure   	|
-|- EJS<br> - template language<br> - Express<br> - express-session<br> - Body-parser (used to get acces to the form post)<br> - mongoose<br> - passport<br> - cookie-parser | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)  	|
+|- EJS<br> - template language<br> - Express<br> - express-session<br> - Body-parser (used to get acces to the form post)<br> - mongoose<br> - mongoose-unique-validator<br> - bcrypt<br> - passport<br> - cookie-parser<br> | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%232.png)  	|
+
+For our database we are going to use [Mongodb](https://www.mongodb.com/). Before you can start this tutorial have the following things ready:
+
+- Register an account on [Mongodb](https://www.mongodb.com/cloud/atlas/signup)
+- Clone this repository: Example.3
