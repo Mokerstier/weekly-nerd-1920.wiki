@@ -233,6 +233,7 @@ DB_NAME = YOUR_DATABASE_NAME
 First step is creating a connection with our database. Since we have mongoose installed we can call the `mongoose.connect()` and pass it our mongodb variables, take a look at the next code example how to do this.
 
 ```
+require("dotenv").config() // allows us to acces the .env file
 const uri = process.env.MONGODB_URI // Get acces to our mongoDB variables
 
 mongoose.connect(uri, options)
