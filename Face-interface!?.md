@@ -4,11 +4,13 @@ Author: Wouter van der Heijde - June 2020
 
 _Dramatic music starts playing_
 
-I remember this week so well, it was the last week before COVID-19 shook down our existence and life as we known it. It was raining all week but it never stopped me from reaching the public library of Amsterdam. To work on an interactive project to search books in their data-set. Our prototype was designed to help children make a selection of topics based on their smile. While the week was really intense we had allot of fun working on this project.
+I remember this week so well, it was the last week before COVID-19 shook down our existence and life as we knew it. It was raining all week but it never stopped me from reaching the public library of Amsterdam to work on an interactive project to search books in their data-set. Our prototype was designed to help children finding a selection of topics based on their smile. While the week was really intense, we had a lot of fun working on this project.
 
 
 ## Concept
-So the idea about this project was about helping children to find a book by topic they would like so they can write a essay about it. But how do you know when a kid likes a topic? "Ah, how a bout a smile? If I like something I see, I usually start smiling!" So this could be a perfect way to find a topic that fits the children that don't know where to write about. And the concept was born: Choosing topics based on a smile, and present a list of books that match with that topic. So we would present images to the children about: Animals, Sports, History etc. And then when a user smiles they choose that topic and maybe even a sub-topic after that with eventually a list of books.
+The idea about this project was about helping children to find a book by topic they would like, so they could write an essay about it. But how do you know if a kid likes a topic? _"Ah, how about a smile? If I like something I see, I usually start smiling!"_ This could be a perfect way to help children find a topic that fits their interest. 
+
+And so, the concept was born: choosing topics based on a smile and present a list of books that match with that topic. We would present images to the children about certain topics such as animals, sports, history etc. So, when a user smiles while a certain image is in front of them, they choose that topic (and maybe even a sub-topic after that), which eventually presents them a list of books based on their choices.
 
 ![screenshot of the application we made](https://user-images.githubusercontent.com/45425087/76069772-aae22500-5f93-11ea-825d-fddb2e1504a5.png)
 
@@ -27,8 +29,7 @@ We aligned the Books-API from OBA (openbare bibliotheek van Amsterdam) and prede
 - Java-script turned on
 
 ### Privacy
-We intended to design this application to be run on a module in the public space of the library so people could freely interact with it. Therefore privacy matters allot. The visitors of the library didn't choose to be continuously recorded while searching for books on the computer. But with this package no videos are stored at all or analyzed for other purposes then finding books. 
-Because the face recognition application runs completely local all the data is safe. There are no video's recorded and the only requests from our server are sent to the books-API from OBA which on their turn serve a list of relevant books.
+We intended to design this application to be run on a module in the public space of the library, so people could freely interact with it. Therefore, privacy matters a lot. The visitors of the library didn't choose to be continuously recorded while searching for books on the computer. With this package, no videos are stored or analysed at all for other purposes than finding books. Because the face recognition application runs completely local, all the data is safe. There are no video's recorded and the only requests from our server are sent to the books-API from OBA, which on their turn serve a list of relevant books.
 
 ### Features
 - choosing topics with your smile
