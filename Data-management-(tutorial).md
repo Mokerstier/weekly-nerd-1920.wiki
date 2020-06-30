@@ -15,7 +15,7 @@ Because not all the data is equally important to the owner of the web page, you 
 >Difficulty level - ★✩✩ (beginner)
 
 What is local storage? `localStorage` is a built-in web storage API that can be used to securely store data as key/value pairs.
-In chrome you can find it in the developer tools under "Application" see image below.
+In Google Chrome you can find it in the developer tools under "Application", see image below.
 
 Before you store the formData there are some things you need to know:
 * Local storage only allow `"strings"` to be stored
@@ -28,7 +28,7 @@ Before you store the formData there are some things you need to know:
 
 
 ### When should I use this approach?
-Lets say you have a form on your website but the form is rather long and your user doesn't feel like completing it in one turn. This is a perfect opportunity to use local storage. You can store the form data as key = form question and value = user's answer. Before you can store the data you need to parse the form data to a JSON format. This can be easily done using the javascript built-in `FormData`. Every time the user fills in an answer you can trigger the following function to parse the form into JSON-object.
+Let's say you have a form on your website but the form is rather long and your user doesn't feel like completing it in one turn. This is a perfect opportunity to use local storage. You can store the form data as key = form question and value = user's answer. Before you can store the data you need to parse the form data to a JSON format. This can be easily done using the javascript built-in `FormData`. Every time the user fills in an answer, you can trigger the following function to parse the form into JSON-object.
 
 > index.js 
 
@@ -45,7 +45,7 @@ form.addEventListener('change', function () {
     formData.forEach((value, key) => { // here we take all the values and keys in our formdata and assign it to the formDataObject
         formDataObject[key] = value
     })
-    console.log(formDataObject) // now if we change something to the form we the output will be {firstName: "Wouter", lastName: ""}
+    console.log(formDataObject) // now if we change something to the form, the output will be {firstName: "Wouter", lastName: ""}
     // this is perfect because we have a JSON-object containing all our form data
 
     // Now we can call the function to store our formDataObject with a matching local storage name
@@ -73,16 +73,16 @@ function setLocalStorage(localName, dataToStore) {
 
 }
 ```
-And here we have our result we stored data to the local storage!
-The data is now accessible by calling `localStorage.getItem('formData')`, remember before you can use this as an javascript-object `{}`, you'll have to parse it to JSON again. Because the local storage only stores `"strings"` remember ;). 
-For a working demo check the image below or clone this repo and try it yourself!
+And here we have our result: we stored data to the local storage!
+The data is now accessible by calling `localStorage.getItem('formData')`. Remember: before you can use this as an javascript-object `{}`, you'll have to parse it to JSON again because the local storage only stores `"strings"`. 
+For a working demo, check the image below or clone this repo and try it yourself!
 ![local storage demo](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/local-storage-demo.gif)
 
 ## Server
 >Difficulty level - ★★✩ (intermediate)
 
-In this tutorial w're gonna create our own user list and store the list in a file on our server.
-For our server side data management we'll be using the following setup:
+In this tutorial we're gonna create our own user list and store the list in a file on our server.
+For our server-side data management we'll be using the following setup:
 
 |Node.js server |	|
 |---	|---	|
@@ -157,11 +157,11 @@ For this approach you need to create a `data.json` file in the root of your app.
 </p>
 </details>
 
-This way when we open the file on our server we can use it like an javascript-object `{}`. First we make sure our file is available in our setJSON.js with the following statement at the top of our file: `const jsonFile = "./data.json";`. We can target the file and parse its contents.
+When we open the file on our server, we can use it like an javascript-object `{}`. First, we make sure our file is available in our setJSON.js with the following statement at the top of our file: `const jsonFile = "./data.json";`. We can target the file and parse its contents.
 > `fs.readFile` example
 ```
 fs.readFile(jsonFile, (err, content) => {
-    // First we read the jsonFile and see whats inside
+    // First, we read the jsonFile and see whats inside
     if (err) return console.log(err); // catch errors as they occur
 
     const contentJSON = JSON.parse(content); // parse the json file to workable javascript-object
@@ -169,7 +169,7 @@ fs.readFile(jsonFile, (err, content) => {
     console.log(contentJSON); // output: { users: [] }
 }
 ```
-We have now acces to our `users` = (`contentJSON.users`) which is at this point an empty array: `[ ]`. Because it's an `Array` we can add one object to it using `contentJSON.users.push(newUser)`. Now `contentJSON` looks like this:
+Now we have acces to our `users` = (`contentJSON.users`), which, at this point, is an empty array: `[ ]`. Because it's an `Array` we can add one object to it using `contentJSON.users.push(newUser)`. Now `contentJSON` looks like this:
 ```
 {
   "users": [
@@ -180,7 +180,7 @@ We have now acces to our `users` = (`contentJSON.users`) which is at this point 
   ]
 }
 ```
-Nice we stored a user in our `contentJSON` variable next up rewrite the jsonFile with the new content:
+Nice, we stored a user in our `contentJSON` variable next up rewrite the jsonFile with the new content:
 ```
 fs.writeFile(jsonFile, JSON.stringify(contentJSON, null, 2),(err) => { 
       // I stringyfy the contentJSON before its write-able to the data.json
@@ -191,8 +191,8 @@ fs.writeFile(jsonFile, JSON.stringify(contentJSON, null, 2),(err) => {
 ```
 ![Post form and save user](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/server-write-user.gif)
 
-Great we have our own little database on the server. But when you'll have to handle more complex and bigger datasets, this might not be an ideal approach.
-Next step create your own database!
+Great! We have our own little database on the server. But when you'll have to handle more complex and bigger datasets, this might not be an ideal approach.
+Next step: create your own database!
 
 ## Database
 >Difficulty level - ★★★ (advanced)
@@ -203,7 +203,7 @@ We are going to create a register page and store a user to our database.
 |NPM - packages  	|File structure   	|
 |- EJS<br> - template language<br> - Express<br> - express-session<br> - Body-parser (used to get acces to the form post)<br> - mongoose<br> - mongoose-unique-validator<br> - bcrypt<br> - passport<br> - cookie-parser<br> | ![screenshot of file structure](https://github.com/Mokerstier/weekly-nerd-1920/blob/master/assets/file-structure%233.png)  	|
 
-We are using `mongoose` which is an extension build for mongodb with allot of built-in functions that helps us with making `models` and finding objects in our database.
+We are using `mongoose` which is an extension build for mongodb. Mongoose comes with a lot of built-in functions that helps us with making `models` and finding objects in our database.
 
 For our database we are going to use [Mongodb](https://www.mongodb.com/). Before you can start this tutorial have the following things ready:
 
@@ -215,18 +215,18 @@ For our database we are going to use [Mongodb](https://www.mongodb.com/). Before
 
 >Dotenv is a zero-dependency module that loads environment variables from a .env file into process.env. For more information about dotenv and how to use it check their documentation on: [dotenv - npm](https://www.npmjs.com/package/dotenv)
 
-After registering an account on mongoDB log in on mongodb-Atlas with your credentials. Go to the cluster tab and create a database. Fill in a name for your database (name of your app) and a name for your collection (in this case 'users' would make a lot of sense).
+After registering an account on mongoDB, log in on mongodb-Atlas with your credentials. Go to the cluster tab and create a database. Fill in a name for your database (name of your app) and a name for your collection (in this case 'users' would make a lot of sense).
 
-You can get the URI to connect with your database really easy. Check the example below!
+You can get the URI to connect with your database really easily. Check the example below!
 ![example of mongodb-Atlas](https://github.com/Mokerstier/weekly-nerd-1920/blob/ed825a09d7f3a410f14297303284cb04ffeea7c2/assets/mongo-uri.gif)
 
-For convenience matters I paste the complete URI to our `.env`-file.
+For convenience matters, I paste the complete URI to our `.env`-file.
 ```
 MONGODB_URI = mongodb+srv://<username>:<password>@<clustername>-dklfs.azure.mongodb.net/<dbname>?retryWrites=true&w=majority
 DB_NAME = YOUR_DATABASE_NAME
 ```
 
-First step is creating a connection with our database. Since we have mongoose installed we can call the `mongoose.connect()` and pass it our mongodb variables, take a look at the next code example how to do this.
+First step is creating a connection with our database. Since we have mongoose installed we can call the `mongoose.connect()` and pass it our mongodb variables. Take a look at the next code example to learn how to do this.
 
 ```
 require("dotenv").config() // allows us to acces the .env file
@@ -238,24 +238,24 @@ mongoose.connection.on("open", function (err, doc) {
   if (err) throw err
 })
 ```
-In your terminal the following message will appear:
+In your terminal, the following message will appear:
 
 `Server running on: http://localhost:3000`
 
 `connection established with test-Database`
 
-Great we established a connection with our database now lets setup the user-model.
+Great! We established a connection with our database now lets setup the user-model.
 > user models are used as a blueprint to store your user objects.
 > more on user models and how to use them check [mongoose - schemas](https://mongoosejs.com/docs/guide.html)
 
 In our `models/user.js` we start with defining our packages required for this schema.
 ```
 const mongoose = require("mongoose");
-const uniqueValidator = require("mongoose-unique-validator"); // we use this package to validate the user is unique 
+const uniqueValidator = require("mongoose-unique-validator"); // We use this package to validate the user is unique 
 const bcrypt = require("bcrypt"); // We use this to create a hash on the password so that the users password remains protected.
 ```
 
-Since mongoose has allot of built-in functionalities we can set a list of options with each property we want to store.
+Since mongoose has a lot of built-in functionalities, we can set a list of options with each property we want to store.
 ```
 const userSchema = new mongoose.Schema({
 	email: {
@@ -280,7 +280,7 @@ const userSchema = new mongoose.Schema({
 	}
 });
 ```
-Perfect a model for our user, as you can see we are storing a `nickName`, a `password` and an `email` which has to be unique.
+Perfect, we now have a model for our user. As you can see we are storing a `nickName`, a `password` and an `email` which has to be unique.
 Before we can save a user with this model, we will tell the model to hash the password so it doesn't get vulnerable:
 ```
 userSchema.pre("save", function(next) {
@@ -295,10 +295,10 @@ userSchema.pre("save", function(next) {
 	});
 });
 ```
-> The check to see if the user pass is already hashed is really useful when you allow your users to modify their profile or personal data. If you don't do this the password might get hashed a second time and therefore the user isn't able to log in anymore.
+> The check to see if the user pass is already hashed, is really useful when you allow your users to modify their profile or personal data. If you don't do this, the password might get hashed a second time and therefore the user isn't able to log in anymore.
 
-With our user model all set up lets create the route we use to register our user.
-in our app.js we define the register route: `.use("/register", user)`, we'll pass the `user` as an argument (which refers to our user register function `const user = require("./controllers/user")`).  
+With our user model all set up, let's create the route we use to register our user.
+In our app.js we define the register route: `.use("/register", user)`, we'll pass the `user` as an argument (which refers to our user register function `const user = require("./controllers/user")`).  
 
 First up: in our controllers/user.js we define the packages required for this function to work.
 ```
@@ -330,4 +330,6 @@ router.post("/", urlencodedParser, async (req, res) => {
 	}
 });
 ```
-To check if the user was saved successful, navigate to your mongoDB-atlas cluster and see if the user is in the collection. Well done you've created a database connection and stored an user with the `userSchema`(user-model).
+To check if the user was saved successful, navigate to your mongoDB-atlas cluster and see if the user is in the collection. 
+
+Well done! You've now created a database connection and stored a user with the `userSchema`(user-model).
